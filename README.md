@@ -2,7 +2,7 @@
 
 **This is not an upstream repository. It is a temporary, patched snapshot of the
 published [`arborium-cobol`](https://crates.io/crates/arborium-cobol) crate,
-version 2.18.1, existing solely so `plot` can consume two COBOL scanner fixes
+version 2.18.1, existing solely so `plot` can consume COBOL parser and scanner fixes
 before they land upstream. Delete it once they have.**
 
 Nothing here is published to crates.io. `plot` consumes it via
@@ -58,6 +58,17 @@ The diff is kept at `patches/0002-single-quote-continued-literal.patch`.
 - Differential test over 113 real COBOL files (AWS CardDemo at `59cc6c2` plus the Open Mainframe Project COBOL course), comparing full parse-tree fingerprints before and after: **112 byte-identical, 1 changed, 0 regressed**.
   The changed file is CardDemo's `app/cbl/CBSTM03A.CBL`, whose error-byte coverage drops from 0.131 (one ERROR span, bytes 7313-11966) to 0.000.
 - A continued literal now yields the same tree shape as the equivalent single-line literal, also with an escaped quote, a literal continued over three lines, sequence numbers in columns 1-6 and 73-80, and CRLF line endings.
+
+## Change 3: abbreviated conditions and line-sequential file organization
+
+The abbreviated comparison tokens accept `AND NOT =` and `OR NOT =` alongside
+`NOT EQUAL`. This keeps the next paragraph visible after an abbreviated IF.
+The file-control organization clause also accepts `LINE SEQUENTIAL`.
+
+To regenerate, apply `patches/0003-abbreviated-not-and-line-sequential.patch`
+to zharinov/tree-sitter-cobol at `5c7908aff118182dd10f37cc14444a2dc853af1e`.
+Run `tree-sitter generate` with version 0.26.3 and copy `src/grammar.json`,
+`src/node-types.json`, and `src/parser.c` into `grammar/src/`.
 
 ## Upstream status
 
